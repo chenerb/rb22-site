@@ -1,5 +1,7 @@
 # 维斯塔潘车手主页与 RB22 赛车工程 LAB
 
+**简体中文** · [English](README.en.md)
+
 [打开车手主页](https://chenerb.github.io/rb22-site/) · [进入赛车工程 LAB](https://chenerb.github.io/rb22-site/lab.html)
 
 主页收录了马克斯·维斯塔潘的生涯节点。进入 LAB 后，可以拖动旋转 Three.js 赛车模型，用滑块控制拆解进度，或点选部件近看细节。自动巡览会按编号展示十个部件，支持暂停和继续。主页和 LAB 共用中英文偏好。
