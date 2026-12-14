@@ -2,7 +2,6 @@ name: Publish RB22 to Pages
 on:
   push:
     branches: [main]
-    paths: [release.json]
   workflow_dispatch:
 
 permissions: {}
@@ -19,28 +18,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Read requested source revision
-        id: release
+      - name: Validate and stamp website
         run: |
-          revision=$(jq -er '.source_commit | select(test("^[0-9a-f]{40}$"))' release.json)
-          echo "revision=$revision" >> "$GITHUB_OUTPUT"
-      - name: Check out the requested private source
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: chenerb/rb22-engineering-lab
-          ref: ${{ steps.release.outputs.revision }}
-          ssh-key: ${{ secrets.RB22_SOURCE_READER }}
-          persist-credentials: false
-          path: site
-      - name: Prepare website
-        run: |
-          test -s site/dist/index.html
-          test -s site/dist/lab.html
-          for module in site/dist/*.js; do node --check "$module"; done
-          cp release.json site/dist/release.json
+          test -s dist/index.html
+          test -s dist/lab.html
+          for module in dist/*.js; do node --check "$module"; done
+          jq -n --arg sha "$GITHUB_SHA" '{source_commit:$sha}' > dist/release.json
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          path: site/dist
+          path: dist
   deploy:
     needs: package
     runs-on: ubuntu-latest
